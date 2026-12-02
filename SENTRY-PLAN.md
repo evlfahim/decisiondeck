@@ -39,7 +39,7 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 - [x] 11. Add ADR-compatible Markdown and JSON export; run node dist/cli.js export --format adr
 - [x] 12. Add end-to-end tests for stale detection, evidence lint and CLI output; run npx vitest run
 - [x] 13. Write README.md with how to run locally, how to use the CLI/web viewer, and how to wrap the core as an Obsidian plugin; run cat README.md
-- [ ] 14. Fix the --link parser or README example so type:url|label|state matches the documented comma-separated form
+- [x] 14. Fix the --link parser or README example so type:url|label|state matches the documented comma-separated form
 - [ ] 15. Make `add` fail or back up when a same-slug decision file already exists
 - [ ] 16. Document PORT and print a friendly EADDRINUSE message in the web viewer
 - [ ] 17. Strengthen lint: validate URL syntax and only treat real local paths as local links

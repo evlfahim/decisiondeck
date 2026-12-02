@@ -10,7 +10,7 @@ import type { Decision } from './core/types.js';
 const HELP = `DecisionDeck CLI
 
 Usage:
-  decisiondeck add --title T --owner O [--status S] [--date YYYY-MM-DD] [--alternatives a,b] [--link type:url[,label]]... [--body "..."]
+  decisiondeck add --title T --owner O [--status S] [--date YYYY-MM-DD] [--alternatives a,b] [--link type:url[,label[,state]]]... [--body "..."]
   decisiondeck list [--status S] [--owner O]
   decisiondeck show <query>
   decisiondeck stale [--max-age-days N] [--proposed-max-age-days N]
@@ -64,10 +64,11 @@ function parseLinks(raw: string[]): Decision['links'] {
     if (idx === -1) { out.push({ type: 'other', url: item }); continue; }
     const t = item.slice(0, idx);
     const rest = item.slice(idx + 1);
-    const parts = rest.split('|');
-    const u = parts[0]!;
-    const l = parts[1];
-    const st = parts[2];
+    const sep = rest.includes('|') ? '|' : ',';
+    const parts = rest.split(sep);
+    const u = parts[0]!.trim();
+    const l = parts[1]?.trim();
+    const st = parts[2]?.trim();
     const link: Decision['links'][number] = { type: (['code','issue','pr','doc','other'].includes(t) ? t : 'other') as Decision['links'][number]['type'], url: u };
     if (l) link.label = l;
     if (st && ['open','closed','unknown'].includes(st)) link.state = st as 'open' | 'closed' | 'unknown';

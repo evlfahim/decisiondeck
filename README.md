@@ -40,6 +40,8 @@ node dist/cli.js add --title "Use SQLite for the index" --owner alice \
   --link issue:https://github.com/org/repo/issues/42,"Index discussion" \
   --body "Rationale: zero-config, local-first."
 
+Links use `type:url,label,state` (comma-separated; `state` is `open|closed|unknown`, optional). Pipes (`|`) are also accepted.
+
 # List / filter
 node dist/cli.js list
 node dist/cli.js list --status accepted --owner alice
