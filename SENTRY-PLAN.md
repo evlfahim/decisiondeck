@@ -31,7 +31,7 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 - [x] 3. Add src/core/types.ts and decision.ts with schema validation; run npx vitest run
 - [x] 4. Implement Markdown frontmatter read/write; run npx vitest run
 - [x] 5. Add CLI commands add, list, show and stale; run node dist/cli.js --help
-- [ ] 6. Build SQLite index from Markdown decisions; run node dist/cli.js index
+- [x] 6. Build SQLite index from Markdown decisions; run node dist/cli.js index
 - [ ] 7. Add staleness rules for age, open linked issues and missing evidence; run node dist/cli.js stale
 - [ ] 8. Add evidence/link lint and missing-evidence report; run node dist/cli.js lint
 - [ ] 9. Add local web viewer with search and stale filter; run npm run web

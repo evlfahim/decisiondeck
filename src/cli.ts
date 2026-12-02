@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { addDecision, loadDecisions, findDecision, decisionsDir } from './core/store.js';
 import { staleDecisions } from './core/stale.js';
+import { buildIndex } from './core/index-db.js';
 import { validateDecision } from './core/decision.js';
 import type { Decision } from './core/types.js';
 
@@ -11,6 +12,7 @@ Usage:
   decisiondeck list [--status S] [--owner O]
   decisiondeck show <query>
   decisiondeck stale [--max-age-days N]
+  decisiondeck index
   decisiondeck --help
 
 Env: DECISIONDECK_DIR (default: ./decisions)
@@ -113,6 +115,12 @@ function cmdStale(flags: Record<string, string | string[]>): number {
   return 0;
 }
 
+function cmdIndex(): number {
+  const { count, dbPath } = buildIndex();
+  console.log(`Indexed ${count} decision(s) into ${dbPath}`);
+  return 0;
+}
+
 function main(): number {
   const argv = process.argv.slice(2);
   const { cmd, flags } = parseArgs(argv);
@@ -128,6 +136,7 @@ function main(): number {
     case 'list': return cmdList(flags);
     case 'show': return cmdShow(positional[0]);
     case 'stale': return cmdStale(flags);
+    case 'index': return cmdIndex();
     default: console.error(`Unknown command: ${cmd}\n\n${HELP}`); return 2;
   }
 }
