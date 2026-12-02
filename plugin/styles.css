@@ -1,0 +1,2 @@
+.decisiondeck-stale-item { padding: 4px 0; border-bottom: 1px solid var(--background-modifier-border); }
+.decisiondeck-stale-item p { margin: 2px 0; color: var(--text-muted); }

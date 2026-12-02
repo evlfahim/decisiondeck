@@ -1,0 +1,8 @@
+{
+  "id": "decisiondeck",
+  "name": "DecisionDeck",
+  "version": "1.0.0",
+  "description": "Local-first decision log: stale decisions, evidence lint, vault-native.",
+  "author": "DecisionDeck",
+  "isDesktopOnly": false
+}
