@@ -3,6 +3,7 @@ import { addDecision, loadDecisions, findDecision, decisionsDir } from './core/s
 import { staleDecisions } from './core/stale.js';
 import { buildIndex } from './core/index-db.js';
 import { lintDecisions } from './core/lint.js';
+import { exportDecisions } from './core/export.js';
 import { validateDecision } from './core/decision.js';
 import type { Decision } from './core/types.js';
 
@@ -15,6 +16,7 @@ Usage:
   decisiondeck stale [--max-age-days N] [--proposed-max-age-days N]
   decisiondeck index
   decisiondeck lint
+  decisiondeck export --format adr|json [--out file]
   decisiondeck --help
 
 Env: DECISIONDECK_DIR (default: ./decisions)
@@ -138,6 +140,16 @@ function cmdLint(): number {
   return 0;
 }
 
+function cmdExport(flags: Record<string, string | string[]>): number {
+  const format = (flagStr(flags.format) ?? 'adr') as 'adr' | 'json';
+  if (format !== 'adr' && format !== 'json') { console.error('export: --format must be adr or json'); return 2; }
+  const out = flagStr(flags.out);
+  const text = exportDecisions(format, undefined, out);
+  if (out) console.log(`Exported ${format} to ${out}`);
+  else process.stdout.write(text + (format === 'json' ? '\n' : ''));
+  return 0;
+}
+
 function cmdIndex(): number {
   const { count, dbPath } = buildIndex();
   console.log(`Indexed ${count} decision(s) into ${dbPath}`);
@@ -161,6 +173,7 @@ function main(): number {
     case 'stale': return cmdStale(flags);
     case 'index': return cmdIndex();
     case 'lint': return cmdLint();
+    case 'export': return cmdExport(flags);
     default: console.error(`Unknown command: ${cmd}\n\n${HELP}`); return 2;
   }
 }
