@@ -26,7 +26,7 @@ TypeScript/Node core with Markdown+YAML storage, SQLite index, Vitest tests, tin
 Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer and Obsidian plugin are thin adapters that import the same core, so the Obsidian plugin can be wrapped by registering a command/view that calls core and renders the same notes/index.
 
 ## Steps
-- [ ] 1. Run npm init -y, install typescript and vitest, and run npx tsc --init
+- [x] 1. Run npm init -y, install typescript and vitest, and run npx tsc --init
 - [ ] 2. Install better-sqlite3 and type definitions; run npm ls better-sqlite3
 - [ ] 3. Add src/core/types.ts and decision.ts with schema validation; run npx vitest run
 - [ ] 4. Implement Markdown frontmatter read/write; run npx vitest run
