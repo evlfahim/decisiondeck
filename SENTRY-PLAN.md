@@ -28,7 +28,7 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 ## Steps
 - [x] 1. Run npm init -y, install typescript and vitest, and run npx tsc --init
 - [x] 2. Install better-sqlite3 and type definitions; run npm ls better-sqlite3
-- [ ] 3. Add src/core/types.ts and decision.ts with schema validation; run npx vitest run
+- [x] 3. Add src/core/types.ts and decision.ts with schema validation; run npx vitest run
 - [ ] 4. Implement Markdown frontmatter read/write; run npx vitest run
 - [ ] 5. Add CLI commands add, list, show and stale; run node dist/cli.js --help
 - [ ] 6. Build SQLite index from Markdown decisions; run node dist/cli.js index

@@ -1,1 +1,2 @@
 - 2026-12-02 06:41 Step 1 done: Initialized npm project (decisiondeck, ESM, type:module), installed typescript 7.0.2, vitest 5.1.2, @types/node; ran tsc --init and configured tsconfig (nodenext, strict, rootDir src, outDir dist, node types). Verified: npx tsc builds src/index.ts successfully; vitest runs (no test files yet, expected at this step).
+- 2026-12-02 06:41 Step 2 done: Installed better-sqlite3@13.2.0 (runtime) and @types/better-sqlite3@9.6.0 (dev). Verified with npm ls and a smoke test creating an in-memory database.
