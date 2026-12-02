@@ -40,6 +40,8 @@ node dist/cli.js add --title "Use SQLite for the index" --owner alice \
   --link issue:https://github.com/org/repo/issues/42,"Index discussion" \
   --body "Rationale: zero-config, local-first."
 
+If a decision file for the same date+slug already exists, `add` fails with an error; pass `--force` to overwrite or `--backup` to move the existing file to `.bak` and write a fresh one.
+
 Links use `type:url,label,state` (comma-separated; `state` is `open|closed|unknown`, optional). Pipes (`|`) are also accepted.
 
 # List / filter

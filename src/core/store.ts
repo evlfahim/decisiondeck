@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parseDecisionMarkdown, decisionToMarkdown } from './markdown.js';
 import type { Decision } from './types.js';
@@ -30,11 +30,19 @@ export function slugify(title: string): string {
 export function addDecision(dir: string | undefined, input: {
   title: string; status: Decision['status']; owner: string; date: string;
   alternatives: string[]; links: Decision['links']; body: string;
-}): Decision {
+}, options?: { force?: boolean; backup?: boolean }): Decision {
   const d = decisionsDir(dir);
   mkdirSync(d, { recursive: true });
   const file = `${input.date}-${slugify(input.title)}.md`;
   const p = join(d, file);
+  if (existsSync(p)) {
+    if (options?.backup) {
+      const bak = `${p}.bak`;
+      renameSync(p, bak);
+    } else if (!options?.force) {
+      throw new Error(`Decision file already exists: ${p} (use --force to overwrite or --backup to keep a .bak copy)`);
+    }
+  }
   const decision: Decision = { ...input, path: p };
   writeFileSync(p, decisionToMarkdown(decision));
   return decision;

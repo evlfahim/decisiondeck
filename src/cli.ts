@@ -10,7 +10,7 @@ import type { Decision } from './core/types.js';
 const HELP = `DecisionDeck CLI
 
 Usage:
-  decisiondeck add --title T --owner O [--status S] [--date YYYY-MM-DD] [--alternatives a,b] [--link type:url[,label[,state]]]... [--body "..."]
+  decisiondeck add --title T --owner O [--status S] [--date YYYY-MM-DD] [--alternatives a,b] [--link type:url[,label[,state]]]... [--body "..."] [--force|--backup]
   decisiondeck list [--status S] [--owner O]
   decisiondeck show <query>
   decisiondeck stale [--max-age-days N] [--proposed-max-age-days N]
@@ -86,9 +86,16 @@ function cmdAdd(flags: Record<string, string | string[]>): number {
   const alternatives = flagArr(flags.alternatives).flatMap((s) => s.split(',')).map((s) => s.trim()).filter(Boolean);
   const links = parseLinks(flagArr(flags.link));
   const body = flagStr(flags.body) ?? '';
-  const decision = addDecision(undefined, { title, status, owner, date, alternatives, links, body });
-  console.log(`Added ${decision.path}`);
-  return 0;
+  const force = flags.force === 'true';
+  const backup = flags.backup === 'true';
+  try {
+    const decision = addDecision(undefined, { title, status, owner, date, alternatives, links, body }, { force, backup });
+    console.log(`Added ${decision.path}`);
+    return 0;
+  } catch (e) {
+    console.error(`add: ${(e as Error).message}`);
+    return 1;
+  }
 }
 
 function cmdList(flags: Record<string, string | string[]>): number {
