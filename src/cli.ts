@@ -11,7 +11,7 @@ Usage:
   decisiondeck add --title T --owner O [--status S] [--date YYYY-MM-DD] [--alternatives a,b] [--link type:url[,label]]... [--body "..."]
   decisiondeck list [--status S] [--owner O]
   decisiondeck show <query>
-  decisiondeck stale [--max-age-days N]
+  decisiondeck stale [--max-age-days N] [--proposed-max-age-days N]
   decisiondeck index
   decisiondeck --help
 
@@ -60,8 +60,14 @@ function parseLinks(raw: string[]): Decision['links'] {
     if (idx === -1) { out.push({ type: 'other', url: item }); continue; }
     const t = item.slice(0, idx);
     const rest = item.slice(idx + 1);
-    const [u, l] = rest.split('|');
-    out.push({ type: (['code','issue','pr','doc','other'].includes(t) ? t : 'other') as Decision['links'][number]['type'], url: u!, ...(l ? { label: l } : {}) });
+    const parts = rest.split('|');
+    const u = parts[0]!;
+    const l = parts[1];
+    const st = parts[2];
+    const link: Decision['links'][number] = { type: (['code','issue','pr','doc','other'].includes(t) ? t : 'other') as Decision['links'][number]['type'], url: u };
+    if (l) link.label = l;
+    if (st && ['open','closed','unknown'].includes(st)) link.state = st as 'open' | 'closed' | 'unknown';
+    out.push(link);
   }
   return out;
 }
@@ -107,7 +113,8 @@ function cmdShow(query: string | undefined): number {
 
 function cmdStale(flags: Record<string, string | string[]>): number {
   const maxAge = Number(flagStr(flags['max-age-days']) ?? '180');
-  const flags2 = staleDecisions(loadDecisions(), { maxAgeDays: maxAge });
+  const proposedMax = flagStr(flags['proposed-max-age-days']);
+  const flags2 = staleDecisions(loadDecisions(), { maxAgeDays: maxAge, ...(proposedMax ? { proposedMaxAgeDays: Number(proposedMax) } : {}) });
   if (flags2.length === 0) { console.log('No stale decisions.'); return 0; }
   for (const f of flags2) {
     console.log(`STALE  ${f.decision.date}  ${f.decision.title}  (${f.reasons.join('; ')})`);

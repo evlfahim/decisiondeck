@@ -1,9 +1,12 @@
 export type DecisionStatus = 'proposed' | 'accepted' | 'deprecated' | 'superseded';
 
+export type EvidenceLinkState = 'open' | 'closed' | 'unknown';
+
 export interface EvidenceLink {
   type: 'code' | 'issue' | 'pr' | 'doc' | 'other';
   url: string;
   label?: string;
+  state?: EvidenceLinkState;
 }
 
 export interface Decision {
@@ -25,3 +28,5 @@ export const DECISION_STATUSES: readonly DecisionStatus[] = [
 ];
 
 export const EVIDENCE_TYPES: readonly EvidenceLink['type'][] = ['code', 'issue', 'pr', 'doc', 'other'];
+
+export const EVIDENCE_STATES: readonly EvidenceLinkState[] = ['open', 'closed', 'unknown'];

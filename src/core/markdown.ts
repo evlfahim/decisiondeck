@@ -28,7 +28,12 @@ export function decisionToMarkdown(decision: Decision): string {
     owner: decision.owner,
     date: decision.date,
     alternatives: decision.alternatives,
-    links: decision.links.map((l) => (l.label ? { type: l.type, url: l.url, label: l.label } : { type: l.type, url: l.url })),
+    links: decision.links.map((l) => {
+      const o: Record<string, unknown> = { type: l.type, url: l.url };
+      if (l.label) o.label = l.label;
+      if (l.state) o.state = l.state;
+      return o;
+    }),
   };
   const body = decision.body.trim();
   const yaml = stringifyYaml(fm).trimEnd();

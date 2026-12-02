@@ -1,9 +1,11 @@
 import {
   DECISION_STATUSES,
   EVIDENCE_TYPES,
+  EVIDENCE_STATES,
   type Decision,
   type DecisionStatus,
   type EvidenceLink,
+  type EvidenceLinkState,
 } from './types.js';
 
 export class DecisionValidationError extends Error {
@@ -51,6 +53,13 @@ function parseLink(raw: unknown, idx: number, issues: string[]): EvidenceLink | 
       return null;
     }
     link.label = raw.label;
+  }
+  if (raw.state !== undefined) {
+    if (typeof raw.state !== 'string' || !EVIDENCE_STATES.includes(raw.state as EvidenceLinkState)) {
+      issues.push(`links[${idx}]: unknown state "${String(raw.state)}"`);
+      return null;
+    }
+    link.state = raw.state as EvidenceLinkState;
   }
   return link;
 }
