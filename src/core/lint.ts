@@ -23,28 +23,47 @@ export interface LintReport {
   totalIssues: number;
 }
 
-const URL_RE = /^(https?|mailto|file):\/\/|^[a-z][a-z0-9+.-]*:/i;
+const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+const LOCAL_PATH_RE = /^[\w.\-\/\\]+$/;
 
 function isLocalPath(url: string): boolean {
-  return !/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('file:');
+  if (SCHEME_RE.test(url)) return false;
+  return LOCAL_PATH_RE.test(url);
 }
 
 function checkLink(link: EvidenceLink, baseDir: string): string | null {
   const url = link.url.trim();
   if (!url) return 'empty url';
   if (url.startsWith('file://')) {
-    const p = url.replace(/^file:\/\//, '');
-    if (!existsSync(resolve(baseDir, p))) return `local file not found: ${p}`;
-    return null;
+    try {
+      const u = new URL(url);
+      const p = decodeURIComponent(u.pathname);
+      if (!existsSync(resolve(baseDir, p))) return `local file not found: ${p}`;
+      return null;
+    } catch {
+      return `invalid file url: ${url}`;
+    }
   }
   if (isLocalPath(url)) {
-    const p = url.startsWith('./') || url.startsWith('../') ? url : url;
-    const resolved = resolve(baseDir, p);
+    const resolved = resolve(baseDir, url);
     if (!existsSync(resolved)) return `local path not found: ${url}`;
     return null;
   }
-  if (!URL_RE.test(url)) return `unrecognized url scheme: ${url}`;
-  return null;
+  if (SCHEME_RE.test(url)) {
+    if (/[\s,]/.test(url)) return `invalid url (contains whitespace/comma): ${url}`;
+    try {
+      const u = new URL(url);
+      if (u.protocol === 'mailto:') {
+        if (!u.pathname && !u.host) return `invalid mailto url: ${url}`;
+        return null;
+      }
+      if (!u.hostname) return `invalid url (missing host): ${url}`;
+      return null;
+    } catch {
+      return `invalid url syntax: ${url}`;
+    }
+  }
+  return `unrecognized url: ${url}`;
 }
 
 export function lintDecision(decision: Decision, baseDir?: string): DecisionLint {

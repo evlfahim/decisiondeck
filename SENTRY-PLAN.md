@@ -42,4 +42,4 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 - [x] 14. Fix the --link parser or README example so type:url|label|state matches the documented comma-separated form
 - [x] 15. Make `add` fail or back up when a same-slug decision file already exists
 - [x] 16. Document PORT and print a friendly EADDRINUSE message in the web viewer
-- [ ] 17. Strengthen lint: validate URL syntax and only treat real local paths as local links
+- [x] 17. Strengthen lint: validate URL syntax and only treat real local paths as local links

@@ -48,3 +48,28 @@ describe('lintDecisions', () => {
     expect(report.totalIssues).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('lintDecision URL/local-path strengthening', () => {
+  it('flags malformed URLs with spaces/commas', () => {
+    const d: Decision = { title: 'T', status: 'accepted', owner: 'o', date: '2026-01-01', alternatives: [], links: [{ type: 'issue', url: 'https://example.com/issues/1,Issue 1' }], body: '' };
+    const l = lintDecision(d, dir);
+    expect(l.linkIssues).toHaveLength(1);
+    expect(l.linkIssues[0]!.reason).toMatch(/invalid url/);
+  });
+  it('flags scheme-like strings with no host', () => {
+    const d: Decision = { title: 'T', status: 'accepted', owner: 'o', date: '2026-01-01', alternatives: [], links: [{ type: 'other', url: 'https://' }], body: '' };
+    const l = lintDecision(d, dir);
+    expect(l.linkIssues).toHaveLength(1);
+  });
+  it('treats non-path strings as URLs, not local paths', () => {
+    const d: Decision = { title: 'T', status: 'accepted', owner: 'o', date: '2026-01-01', alternatives: [], links: [{ type: 'other', url: 'not a path at all' }], body: '' };
+    const l = lintDecision(d, dir);
+    expect(l.linkIssues).toHaveLength(1);
+  });
+  it('accepts mailto and file URLs', () => {
+    writeFileSync(join(dir, 'f.md'), 'x');
+    const d: Decision = { title: 'T', status: 'accepted', owner: 'o', date: '2026-01-01', alternatives: [], links: [{ type: 'doc', url: 'mailto:a@b.com' }, { type: 'doc', url: 'file://' + join(dir, 'f.md').replace(/\\/g, '/') }], body: '' };
+    const l = lintDecision(d, dir);
+    expect(l.linkIssues).toHaveLength(0);
+  });
+});
