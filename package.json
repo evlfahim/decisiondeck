@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "web": "node dist/web.js"
+    "web": "node dist/web.js",
+    "cli": "node dist/cli.js"
   },
   "keywords": [],
   "author": "",
@@ -21,5 +22,8 @@
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "yaml": "^2.9.1"
+  },
+  "bin": {
+    "decisiondeck": "dist/cli.js"
   }
 }
