@@ -24,7 +24,7 @@ npm test             # run the Vitest suite
 npm run web          # start the local web viewer (default port 4173, override with PORT=...)
 ```
 
-The web viewer is a zero-dependency Node HTTP server. It serves a single-page UI with a search box, status filter, stale/fresh filter, and a JSON endpoint at `/api/decisions` (decisions + stale reasons + lint results).
+The web viewer is a zero-dependency Node HTTP server. It listens on port 4173 by default; set the `PORT` environment variable to use a different port (e.g. `PORT=8080 npm run web`). If the port is already in use, it exits with a friendly error telling you to set `PORT`. It serves a single-page UI with a search box, status filter, stale/fresh filter, and a JSON endpoint at `/api/decisions` (decisions + stale reasons + lint results).
 
 ## CLI
 

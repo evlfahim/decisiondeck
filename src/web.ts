@@ -109,6 +109,16 @@ const server = createServer((req, res) => {
   res.writeHead(404); res.end('not found');
 });
 
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} is already in use. Set the PORT environment variable to pick another port, e.g.:`);
+    console.error(`  PORT=${PORT + 1} npm run web`);
+    process.exit(1);
+  }
+  throw err;
+});
+
 server.listen(PORT, () => {
   console.log(`DecisionDeck web viewer running at http://localhost:${PORT}/`);
+  console.log(`(set PORT to change the port; default is 4173)`);
 });
