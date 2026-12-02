@@ -38,4 +38,4 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 - [x] 10. Add Obsidian plugin adapter that reads the same core and vault notes; run npm run build:plugin
 - [x] 11. Add ADR-compatible Markdown and JSON export; run node dist/cli.js export --format adr
 - [x] 12. Add end-to-end tests for stale detection, evidence lint and CLI output; run npx vitest run
-- [ ] 13. Write README.md with how to run locally, how to use the CLI/web viewer, and how to wrap the core as an Obsidian plugin; run cat README.md
+- [x] 13. Write README.md with how to run locally, how to use the CLI/web viewer, and how to wrap the core as an Obsidian plugin; run cat README.md
