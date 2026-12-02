@@ -4,3 +4,4 @@ export * from './core/markdown.js';
 export * from './core/store.js';
 export * from './core/stale.js';
 export * from './core/index-db.js';
+export * from './core/lint.js';

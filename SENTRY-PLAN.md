@@ -33,7 +33,7 @@ Keep all logic in src/core as a UI-agnostic TypeScript package; CLI, web viewer 
 - [x] 5. Add CLI commands add, list, show and stale; run node dist/cli.js --help
 - [x] 6. Build SQLite index from Markdown decisions; run node dist/cli.js index
 - [x] 7. Add staleness rules for age, open linked issues and missing evidence; run node dist/cli.js stale
-- [ ] 8. Add evidence/link lint and missing-evidence report; run node dist/cli.js lint
+- [x] 8. Add evidence/link lint and missing-evidence report; run node dist/cli.js lint
 - [ ] 9. Add local web viewer with search and stale filter; run npm run web
 - [ ] 10. Add Obsidian plugin adapter that reads the same core and vault notes; run npm run build:plugin
 - [ ] 11. Add ADR-compatible Markdown and JSON export; run node dist/cli.js export --format adr

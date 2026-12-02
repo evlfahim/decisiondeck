@@ -2,6 +2,7 @@
 import { addDecision, loadDecisions, findDecision, decisionsDir } from './core/store.js';
 import { staleDecisions } from './core/stale.js';
 import { buildIndex } from './core/index-db.js';
+import { lintDecisions } from './core/lint.js';
 import { validateDecision } from './core/decision.js';
 import type { Decision } from './core/types.js';
 
@@ -13,6 +14,7 @@ Usage:
   decisiondeck show <query>
   decisiondeck stale [--max-age-days N] [--proposed-max-age-days N]
   decisiondeck index
+  decisiondeck lint
   decisiondeck --help
 
 Env: DECISIONDECK_DIR (default: ./decisions)
@@ -122,6 +124,20 @@ function cmdStale(flags: Record<string, string | string[]>): number {
   return 0;
 }
 
+function cmdLint(): number {
+  const report = lintDecisions();
+  for (const u of report.unparseable) {
+    console.log(`UNPARSEABLE  ${u.path}  (${u.error})`);
+  }
+  for (const l of report.decisions) {
+    for (const issue of l.issues) console.log(`LINT  ${l.path}  ${issue}`);
+    for (const li of l.linkIssues) console.log(`LINK  ${l.path}  [${li.link.type}] ${li.link.url}  (${li.reason})`);
+  }
+  if (report.totalIssues === 0) { console.log('No lint issues.'); return 0; }
+  console.log(`\n${report.totalIssues} issue(s) across ${report.decisions.length} decision(s).`);
+  return 0;
+}
+
 function cmdIndex(): number {
   const { count, dbPath } = buildIndex();
   console.log(`Indexed ${count} decision(s) into ${dbPath}`);
@@ -144,6 +160,7 @@ function main(): number {
     case 'show': return cmdShow(positional[0]);
     case 'stale': return cmdStale(flags);
     case 'index': return cmdIndex();
+    case 'lint': return cmdLint();
     default: console.error(`Unknown command: ${cmd}\n\n${HELP}`); return 2;
   }
 }
